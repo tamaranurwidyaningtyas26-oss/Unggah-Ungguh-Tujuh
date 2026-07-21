@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wibawa Basa - MPI Basa Jawa Kelas 7 SMP</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jawa: {
+                            emerald: '#0f5132',
+                            dark: '#0a3622',
+                            sage: '#d1e7dd',
+                            gold: '#dfa12d',
+                            amber: '#b27a15',
+                            cream: '#fdfbf7',
+                            charcoal: '#212529'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts: Inter & Playfair Display & Noto Sans Javanese -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&family=Noto+Sans+Javanese:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Style tweaks for Javanese decorative motifs -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f5f0;
+            background-image: radial-gradient(#dfa12d 0.5px, transparent 0.5px), radial-gradient(#dfa12d 0.5px, #fdfbf7 0.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        
+        .jawa-pattern-bg {
+            background-color: #0f5132;
+            background-image: repeating-linear-gradient(45deg, #0a3622 25%, transparent 25%, transparent 75%, #0a3622 75%, #0a3622), repeating-linear-gradient(45deg, #0a3622 25%, #0f5132 25%, #0f5132 75%, #0a3622 75%, #0a3622);
+            background-position: 0 0, 10px 10px;
+            background-size: 20px 20px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #fdfbf7;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #dfa12d;
+            border-radius: 10px;
+        }
+        
+        /* Interactive element transitions */
+        .interactive-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .interactive-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="text-jawa-charcoal min-h-screen flex flex-col selection:bg-jawa-gold selection:text-white overflow-x-hidden pb-16 lg:pb-0">
+
+    <header class="bg-jawa-emerald text-white border-b-4 border-jawa-gold shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <!-- Golden Wayang Icon (SVG) -->
+                <div class="bg-jawa-gold p-2 rounded-full shadow-md text-jawa-dark">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-serif text-lg sm:text-2xl font-bold tracking-wide text-jawa-gold flex items-center gap-2">
+                        Wibawa Basa <span class="text-xs bg-jawa-gold text-jawa-dark font-sans px-2 py-0.5 rounded-full uppercase font-bold">SMP Kelas 7</span>
+                    </h1>
+                    <p class="text-xs text-jawa-sage hidden sm:block">Media Pembelajaran Interaktif Basa Jawa Terpadu</p>
+                </div>
+            </div>
+            
+            <!-- Audio Switch and Navigation Badges -->
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleAudio()" id="audioBtn" class="flex items-center space-x-2 bg-jawa-dark hover:bg-jawa-gold hover:text-jawa-dark text-jawa-sage px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shadow border border-jawa-gold/30">
+                    <svg id="audioIcon" class="w-4 h-4 text-jawa-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    </svg>
+                    <span id="audioText" class="hidden md:inline font-mono">Saron On</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-grow max-w-7xl w-full mx-auto px-2 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6">
+        
+        <!-- Left Sidebar Navigation for Desktop -->
+        <aside class="hidden lg:block lg:w-1/4 flex flex-col gap-4">
+            <div class="bg-white rounded-2xl shadow-md border border-jawa-gold/20 p-5 sticky top-24">
+                <div class="text-center pb-4 mb-4 border-b border-gray-100">
+                    <div class="w-16 h-16 mx-auto bg-jawa-emerald text-jawa-gold rounded-full flex items-center justify-center font-bold text-2xl border-4 border-jawa-gold shadow-md">
+                        VII
+                    </div>
+                    <h2 class="font-serif text-lg font-bold mt-2 text-jawa-emerald">Media Pembelajaran</h2>
+                    <p class="text-xs text-gray-500">Pasinaon Unggah-Ungguh Basa</p>
+                </div>
+                
+                <!-- Main Nav Links -->
+                <nav class="space-y-1.5" id="sidebar-nav">
+                    <button onclick="switchTab('beranda')" id="btn-beranda" class="w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between font-semibold group bg-jawa-emerald text-white shadow-sm">
+                        <span class="flex items-center gap-3"><span class="text-xl">🏡</span> Beranda</span>
+                        <span class="text-xs opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                    </button>
+                    <button onclick="switchTab('tujuan')" id="btn-tujuan" class="w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between font-semibold text-gray-700 hover:bg-jawa-sage/40 hover:text-jawa-emerald group">
+                        <span class="flex items-center gap-3"><span class="text-xl">🎯</span> Tujuan Pembelajaran</span>
+                        <span class="text-xs opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                    </button>
+                    <button onclick="switchTab('materi')" id="btn-materi" class="w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between font-semibold text-gray-700 hover:bg-jawa-sage/40 hover:text-jawa-emerald group">
+                        <span class="flex items-center gap-3"><span class="text-xl">📖</span> Materi Unggah-Ungguh</span>
+                        <span class="text-xs opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                    </button>
+                    <button onclick="switchTab('simulasi')" id="btn-simulasi" class="w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between font-semibold text-gray-700 hover:bg-jawa-sage/40 hover:text-jawa-emerald group">
+                        <span class="flex items-center gap-3"><span class="text-xl">🎮</span> Simulasi Wicara</span>
+                        <span class="text-xs opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                    </button>
+                    <button onclick="switchTab('aktivitas')" id="btn-aktivitas" class="w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between font-semibold text-gray-700 hover:bg-jawa-sage/40 hover:text-jawa-emerald group">
+                        <span class="flex items-center gap-3"><span class="text-xl">🧩</span> Aktivitas Siswa</span>
+                        <span class="text-xs opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                    </button>
+                    <button onclick="switchTab('kuis')" id="btn-kuis" class="w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between font-semibold text-gray-700 hover:bg-jawa-sage/40 hover:text-jawa-emerald group">
+                        <span class="flex items-center gap-3"><span class="text-xl">📝</span> Uji Kompetensi (Kuis)</span>
+                        <span class="text-xs opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+                    </button>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Right Main Workspace -->
+        <main class="w-full lg:w-3/4 flex flex-col gap-6">
+
+            <section id="tab-beranda" class="tab-content transition-all duration-300 block">
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-jawa-gold/15">
+                    <!-- Hero Banner -->
+                    <div class="jawa-pattern-bg text-white p-8 md:p-12 relative flex flex-col justify-between overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-jawa-emerald to-transparent opacity-80"></div>
+                        <div class="absolute right-0 top-0 h-full w-1/3 opacity-15 pointer-events-none flex items-center justify-center">
+                            <span class="text-[12rem] font-bold text-white font-serif">ꦗ</span>
+                        </div>
+                        
+                        <div class="relative z-10 space-y-4 max-w-xl">
+                            <span class="bg-jawa-gold text-jawa-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest shadow">Sugeng Rawuh</span>
+                            <h2 class="font-serif text-3xl md:text-5xl font-black text-jawa-cream leading-tight">Waskitha lan Prigel Basa Jawa</h2>
+                            <p class="text-sm md:text-base text-jawa-sage">Materi Unggah-Ungguh Basa Jawa Kelas VII SMP Kurikulum Merdeka kanthi Simulasi lan Kuis Terpadu.</p>
+                            <div class="pt-2 flex flex-wrap gap-3">
+                                <button onclick="switchTab('tujuan')" class="bg-jawa-gold hover:bg-amber-500 text-jawa-dark font-bold px-6 py-3 rounded-xl transition-all shadow-lg transform hover:-translate-y-0.5 text-sm">
+                                    Mulai Pasinaon 🚀
+                                </button>
+                                <button onclick="playIntroSound()" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 px-4 py-3 rounded-xl transition-all text-sm flex items-center gap-2">
+                                    🔊 Rungokake Saron
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Navigation Grid -->
+                    <div class="p-6 md:p-8 bg-jawa-cream">
+                        <h3 class="font-serif text-xl font-bold text-jawa-emerald mb-6 flex items-center gap-2">
+                            <span>🛠️</span> Pilih Peta Pasinaon:
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div onclick="switchTab('tujuan')" class="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md border border-gray-100 hover:border-jawa-gold/30 transition-all cursor-pointer group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-red-100 flex items-center justify-center text-2xl group-hover:scale-110 transition-all">🎯</div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Tujuan Pembelajaran</h4>
+                                        <p class="text-xs text-gray-500">Capaian kompetensi basa Jawa Kelas VII.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div onclick="switchTab('materi')" class="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md border border-gray-100 hover:border-jawa-gold/30 transition-all cursor-pointer group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center text-2xl group-hover:scale-110 transition-all">📖</div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Materi Unggah-Ungguh</h4>
+                                        <p class="text-xs text-gray-500">Bedane Ngoko Lugu/Alus lan Krama Lugu/Alus.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div onclick="switchTab('simulasi')" class="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md border border-gray-100 hover:border-jawa-gold/30 transition-all cursor-pointer group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-yellow-100 flex items-center justify-center text-2xl group-hover:scale-110 transition-all">🎮</div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Simulasi Wicara</h4>
+                                        <p class="text-xs text-gray-500">Praktek ngomong karo Simbah nggo Krama Alus.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div onclick="switchTab('aktivitas')" class="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md border border-gray-100 hover:border-jawa-gold/30 transition-all cursor-pointer group">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-xl bg-purple-100 flex items-center justify-center text-2xl group-hover:scale-110 transition-all">🧩</div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800">Aktivitas Siswa</h4>
+                                        <p class="text-xs text-gray-500">Dolanan njodohake tembung Krama & Ngoko.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-tujuan" class="tab-content transition-all duration-300 hidden">
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border border-jawa-gold/15 space-y-6">
+                    <div class="border-b border-gray-100 pb-4">
+                        <span class="text-3xl">🎯</span>
+                        <h2 class="font-serif text-2xl md:text-3xl font-bold text-jawa-emerald mt-2">Tujuan Pembelajaran (TP)</h2>
+                        <p class="text-sm text-gray-500">Ancasing pasinaon basa Jawi ingkang kedah dipun-kuasai siswa</p>
+                    </div>
+                    
+                    <!-- Capaian Pembelajaran Box -->
+                    <div class="bg-jawa-sage/30 rounded-2xl p-5 border border-jawa-emerald/20">
+                        <h3 class="font-serif text-lg font-bold text-jawa-emerald mb-2">Capaian Pembelajaran (Fase D)</h3>
+                        <p class="text-sm text-gray-700 leading-relaxed">
+                            Peserta didik mampu menganalisis, mengevaluasi, dan menyajikan informasi lisan berupa gagasan, pikiran, atau pesan dari teks visual dan audiovisual tentang <strong class="text-jawa-emerald font-semibold">Unggah-ungguh Basa</strong> (Ngoko Lugu, Ngoko Alus, Krama Lugu, Krama Alus) dalam kehidupan sehari-hari secara santun dan komunikatif.
+                        </p>
+                    </div>
+
+                    <!-- Target Goals Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-gray-100 hover:border-jawa-gold/40 p-5 rounded-2xl bg-white shadow-sm transition-all">
+                            <span class="text-lg font-bold bg-jawa-gold text-jawa-dark w-8 h-8 rounded-full flex items-center justify-center mb-3">1</span>
+                            <h4 class="font-bold text-gray-800 mb-1">Paham Unggah-ungguh Basa</h4>
+                            <p class="text-xs text-gray-600">Siswa saged mbedakake karakteristik utama antaranipun basa Ngoko Lugu, Ngoko Alus, Krama Lugu, lan Krama Alus.</p>
+                        </div>
+                        
+                        <div class="border border-gray-100 hover:border-jawa-gold/40 p-5 rounded-2xl bg-white shadow-sm transition-all">
+                            <span class="text-lg font-bold bg-jawa-gold text-jawa-dark w-8 h-8 rounded-full flex items-center justify-center mb-3">2</span>
+                            <h4 class="font-bold text-gray-800 mb-1">Nggunakake Basa kanthi Trep</h4>
+                            <p class="text-xs text-gray-600">Siswa saged milih lan nggunakake tingkatan basa kang pas nalika micara marang kanca sakumuran utawa wong sing luwih tuwa (guru/simbah).</p>
+                        </div>
+
+                        <div class="border border-gray-100 hover:border-jawa-gold/40 p-5 rounded-2xl bg-white shadow-sm transition-all">
+                            <span class="text-lg font-bold bg-jawa-gold text-jawa-dark w-8 h-8 rounded-full flex items-center justify-center mb-3">3</span>
+                            <h4 class="font-bold text-gray-800 mb-1">Analisis Tembung (Kamus Cilik)</h4>
+                            <p class="text-xs text-gray-600">Siswa trampil njodohake lan mbedakake tembung kriya umum ing ragam ngoko lan krama alus.</p>
+                        </div>
+
+                        <div class="border border-gray-100 hover:border-jawa-gold/40 p-5 rounded-2xl bg-white shadow-sm transition-all">
+                            <span class="text-lg font-bold bg-jawa-gold text-jawa-dark w-8 h-8 rounded-full flex items-center justify-center mb-3">4</span>
+                            <h4 class="font-bold text-gray-800 mb-1">Karakter Budi Pekerti</h4>
+                            <p class="text-xs text-gray-600">Nuwuhake rasa sopan santun (andhap asor) sajroning pasrawungan sosial lumantar ragam basa kang bener.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 text-center">
+                        <button onclick="switchTab('materi')" class="bg-jawa-emerald hover:bg-jawa-dark text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md text-sm inline-flex items-center gap-2">
+                            Lanjut Sinau Materi 📖
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-materi" class="tab-content transition-all duration-300 hidden">
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border border-jawa-gold/15 space-y-6">
+                    <div class="border-b border-gray-100 pb-4">
+                        <span class="text-3xl">📖</span>
+                        <h2 class="font-serif text-2xl md:text-3xl font-bold text-jawa-emerald mt-2">Materi: Unggah-Ungguh Basa</h2>
+                        <p class="text-sm text-gray-500">Tata pranataning basa miturut kahanan lan sapa sing diajak guneman</p>
+                    </div>
+
+                    <!-- Materi Card Definition -->
+                    <div class="space-y-6">
+                        <div class="bg-jawa-cream p-5 rounded-2xl border border-jawa-gold/20 text-sm leading-relaxed text-gray-700">
+                            <p>
+                                Unggah-ungguh Basa Jawa iku kapérang dadi rong golongan utama, yaiku <strong>Basa Ngoko</strong> lan <strong>Basa Krama</strong>. Saben golongan kaperang maneh dadi Lugu lan Alus.
+                            </p>
+                        </div>
+
+                        <!-- Grid explanation -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            
+                            <!-- NGOKO -->
+                            <div class="bg-amber-50/50 border border-amber-200 rounded-2xl p-5 space-y-4">
+                                <div class="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-lg text-xs inline-block uppercase">Ragam Ngoko</div>
+                                
+                                <div class="space-y-3">
+                                    <div>
+                                        <h4 class="font-bold text-sm text-amber-900">1. Ngoko Lugu</h4>
+                                        <p class="text-xs text-gray-600 mt-0.5">Basane ora kecampur tembung Krama Alus. Digunakake kanggo:</p>
+                                        <ul class="list-disc list-inside text-[11px] text-gray-500 ml-2 mt-1">
+                                            <li>Kanca sing wis akrab banget</li>
+                                            <li>Wong tuwa marang anak/murid</li>
+                                        </ul>
+                                        <p class="text-xs italic font-semibold text-amber-800 mt-1">Tuladha: "Kowe arep lunga menyang ngendi?"</p>
+                                    </div>
+                                    <hr class="border-amber-100">
+                                    <div>
+                                        <h4 class="font-bold text-sm text-amber-900">2. Ngoko Alus</h4>
+                                        <p class="text-xs text-gray-600 mt-0.5">Basa Ngoko sing kecampur tembung Krama Alus kanggo ngajeni wong sing diajak guneman.</p>
+                                        <p class="text-xs italic font-semibold text-amber-800 mt-1">Tuladha: "Panjenengan arep tindak menyang ngendi?"</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- KRAMA -->
+                            <div class="bg-emerald-50/50 border border-emerald-200 rounded-2xl p-5 space-y-4">
+                                <div class="bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-lg text-xs inline-block uppercase">Ragam Krama</div>
+                                
+                                <div class="space-y-3">
+                                    <div>
+                                        <h4 class="font-bold text-sm text-emerald-900">1. Krama Lugu</h4>
+                                        <p class="text-xs text-gray-600 mt-0.5">Kabeh tembunge nggunakake krama biasa, ora pati alus. Kanggo diajak pacelathon marang wong sing durung akrab.</p>
+                                        <p class="text-xs italic font-semibold text-emerald-800 mt-1">Tuladha: "Sampeyan badhe kesah dhateng pundi?"</p>
+                                    </div>
+                                    <hr class="border-emerald-100">
+                                    <div>
+                                        <h4 class="font-bold text-sm text-emerald-900">2. Krama Alus</h4>
+                                        <p class="text-xs text-gray-600 mt-0.5">Basane nggunakake Krama Alus kabeh, khusus dienggo ngurmati wong sing luwih dhuwur drajate/tuwa:</p>
+                                        <ul class="list-disc list-inside text-[11px] text-gray-500 ml-2 mt-1">
+                                            <li>Anak marang wong tuwa (bapak/ibu)</li>
+                                            <li>Murid marang Bapak/Ibu Guru</li>
+                                        </ul>
+                                        <p class="text-xs italic font-semibold text-emerald-800 mt-1">Tuladha: "Panjenengan badhe tindak dhateng pundi?"</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Vocabulary Box -->
+                        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+                            <div class="bg-jawa-emerald p-4 text-white font-serif font-bold text-sm flex items-center justify-between">
+                                <span>📋 Kamus Alit (Ragam Tembung)</span>
+                                <span class="text-xs bg-jawa-gold text-jawa-dark px-2.5 py-0.5 rounded font-sans uppercase">Kelas 7</span>
+                            </div>
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-50 border-b border-gray-200 text-gray-600 font-bold">
+                                        <th class="p-3">Ngoko Lugu</th>
+                                        <th class="p-3">Krama Alus (Krama Inggil)</th>
+                                        <th class="p-3">Arti (Bahasa Indonesia)</th>
+                                        <th class="p-3 text-center">Rungokake</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100 text-gray-700">
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="p-3 font-semibold">Mangan</td>
+                                        <td class="p-3 text-jawa-emerald font-bold">Dahar</td>
+                                        <td class="p-3 text-gray-500">Makan</td>
+                                        <td class="p-3 text-center">
+                                            <button onclick="playSaronTone(261.63)" class="bg-jawa-sage text-jawa-dark hover:bg-jawa-gold px-2.5 py-1 rounded-md text-[10px] font-semibold transition-all">🔊 Swara 1</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="p-3 font-semibold">Turu</td>
+                                        <td class="p-3 text-jawa-emerald font-bold">Saré</td>
+                                        <td class="p-3 text-gray-500">Tidur</td>
+                                        <td class="p-3 text-center">
+                                            <button onclick="playSaronTone(293.66)" class="bg-jawa-sage text-jawa-dark hover:bg-jawa-gold px-2.5 py-1 rounded-md text-[10px] font-semibold transition-all">🔊 Swara 2</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="p-3 font-semibold">Lunga</td>
+                                        <td class="p-3 text-jawa-emerald font-bold">Tindak</td>
+                                        <td class="p-3 text-gray-500">Pergi</td>
+                                        <td class="p-3 text-center">
+                                            <button onclick="playSaronTone(329.63)" class="bg-jawa-sage text-jawa-dark hover:bg-jawa-gold px-2.5 py-1 rounded-md text-[10px] font-semibold transition-all">🔊 Swara 3</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="p-3 font-semibold">Teka</td>
+                                        <td class="p-3 text-jawa-emerald font-bold">Rawuh</td>
+                                        <td class="p-3 text-gray-500">Datang</td>
+                                        <td class="p-3 text-center">
+                                            <button onclick="playSaronTone(392.00)" class="bg-jawa-sage text-jawa-dark hover:bg-jawa-gold px-2.5 py-1 rounded-md text-[10px] font-semibold transition-all">🔊 Swara 4</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="p-3 font-semibold">Numpak</td>
+                                        <td class="p-3 text-jawa-emerald font-bold">Nitih</td>
+                                        <td class="p-3 text-gray-500">Naik (Kendaraan)</td>
+                                        <td class="p-3 text-center">
+                                            <button onclick="playSaronTone(440.00)" class="bg-jawa-sage text-jawa-dark hover:bg-jawa-gold px-2.5 py-1 rounded-md text-[10px] font-semibold transition-all">🔊 Swara 5</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 text-center">
+                        <button onclick="switchTab('simulasi')" class="bg-jawa-emerald hover:bg-jawa-dark text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md text-sm inline-flex items-center gap-2">
+                            Ayo Praktek Simulasi! 🎮
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-simulasi" class="tab-content transition-all duration-300 hidden">
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border border-jawa-gold/15 space-y-6">
+                    <div class="border-b border-gray-100 pb-4">
+                        <span class="text-3xl">🎮</span>
+                        <h2 class="font-serif text-2xl md:text-3xl font-bold text-jawa-emerald mt-2">Simulasi Wicara (Interactive Chat Simulation)</h2>
+                        <p class="text-sm text-gray-500">Pilih wangsulan ingkang paling sopan (Krama Alus) marang simbah!</p>
+                    </div>
+
+                    <!-- Chat Box Container -->
+                    <div class="border border-gray-200 rounded-3xl overflow-hidden bg-gray-50 shadow-inner flex flex-col h-[500px]">
+                        <!-- Chat Header -->
+                        <div class="bg-jawa-emerald p-4 text-white flex items-center justify-between shadow-md">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-full bg-jawa-gold flex items-center justify-center text-xl shadow">👴</div>
+                                <div>
+                                    <span class="text-[10px] text-jawa-sage font-bold uppercase tracking-wider block">Lawan Bicara</span>
+                                    <h4 class="font-bold text-sm">Simbah Kakung</h4>
+                                </div>
+                            </div>
+                            <span class="text-xs bg-black/30 px-3 py-1 rounded-full text-jawa-gold font-mono font-bold">Kahanan: Sowan</span>
+                        </div>
+
+                        <!-- Chat message log -->
+                        <div id="sim-chat-log" class="flex-grow p-4 overflow-y-auto space-y-4 custom-scrollbar">
+                            <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-xs text-yellow-800 text-center shadow-sm">
+                                💬 <strong>Kahanan:</strong> Sampeyan nembe dugi ing griyane Simbah Kakung. Simbah banjur paring pitakonan marang sampeyan ngenani perjalanan lan mangan.
+                            </div>
+                            
+                            <!-- Simbah First Question -->
+                            <div class="flex items-start space-x-2.5">
+                                <div class="text-2xl bg-white p-1.5 rounded-xl shadow-sm border">👴</div>
+                                <div class="bg-white p-3.5 rounded-2xl rounded-tl-none border border-gray-100 max-w-[80%] shadow-sm">
+                                    <p class="text-[10px] font-bold text-jawa-emerald">Simbah Kakung</p>
+                                    <p class="text-sm mt-0.5 font-serif">"Le, kowe mau numpak apa rono? Terus apa wis mangan?"</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Simulation Options -->
+                        <div class="p-4 bg-white border-t border-gray-100" id="sim-options-box">
+                            <p class="text-[11px] font-bold text-gray-400 mb-2 uppercase tracking-wide">Pilih wangsulan sing bener lan sopan:</p>
+                            <div class="grid grid-cols-1 gap-2.5" id="sim-options-container">
+                                <!-- Option A -->
+                                <button onclick="selectSimAnswer('a', false, 'Aku mau numpak motor, lan aku wis mangan wareg, Mbah.')" class="w-full text-left p-3 rounded-xl border border-gray-150 hover:border-amber-400 hover:bg-amber-50/10 text-xs transition-all flex items-center justify-between group">
+                                    <span>🚗 "Aku mau numpak motor, lan aku wis mangan wareg, Mbah."</span>
+                                    <span class="bg-gray-100 text-gray-500 px-2 py-0.5 rounded text-[10px] font-bold group-hover:bg-amber-100">Ngoko Lugu</span>
+                                </button>
+                                <!-- Option B -->
+                                <button onclick="selectSimAnswer('b', true, 'Kula wau nitih sepeda motor, lan kula sampun nedha, Mbah.')" class="w-full text-left p-3 rounded-xl border border-gray-150 hover:border-jawa-gold hover:bg-jawa-cream text-xs transition-all flex items-center justify-between group">
+                                    <span>🌟 "Kula wau nitih sepeda motor, lan kula sampun nedha, Mbah."</span>
+                                    <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded text-[10px] font-bold">Krama Alus</span>
+                                </button>
+                                <!-- Option C -->
+                                <button onclick="selectSimAnswer('c', false, 'Kula wau nitih sepeda motor, lan kula sampun dahar, Mbah.')" class="w-full text-left p-3 rounded-xl border border-gray-150 hover:border-red-400 hover:bg-red-50/10 text-xs transition-all flex items-center justify-between group">
+                                    <span>❌ "Kula wau nitih sepeda motor, lan kula sampun dahar, Mbah."</span>
+                                    <span class="bg-red-100 text-red-800 px-2 py-0.5 rounded text-[10px] font-bold">Salah Tembung</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-right">
+                        <button onclick="resetSimulation()" class="text-xs text-jawa-emerald font-bold hover:underline">🔄 Reset Skenario Simulasi</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-aktivitas" class="tab-content transition-all duration-300 hidden">
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border border-jawa-gold/15 space-y-6">
+                    <div class="border-b border-gray-100 pb-4">
+                        <span class="text-3xl">🧩</span>
+                        <h2 class="font-serif text-2xl md:text-3xl font-bold text-jawa-emerald mt-2">Aktivitas Mandiri: Njodohake Tembung</h2>
+                        <p class="text-sm text-gray-500">Pasangake tembung Ngoko Lugu ing sisih kiwa karo Krama Inggil ing sisih tengen!</p>
+                    </div>
+
+                    <div class="bg-jawa-cream p-4 rounded-2xl border border-jawa-gold/25 space-y-4">
+                        <div class="text-xs text-jawa-dark leading-relaxed">
+                            💡 <strong>Carane Dolanan:</strong> Klik dhisik kothak tembung <strong>Ngoko</strong> (sisih kiwa), banjur klik kothak <strong>Krama Alus</strong> (sisih tengen) sing dadi jodoh bener-e!
+                        </div>
+
+                        <!-- Game Area -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                            
+                            <!-- Left: Ngoko cards -->
+                            <div class="space-y-3">
+                                <h4 class="font-bold text-xs uppercase tracking-wider text-amber-800 border-b border-amber-100 pb-1">Tembung Ngoko</h4>
+                                <div class="grid grid-cols-2 gap-3.5" id="match-ngoko-container">
+                                    <!-- Dynamic elements loaded in JS -->
+                                </div>
+                            </div>
+
+                            <!-- Right: Krama targets -->
+                            <div class="space-y-3">
+                                <h4 class="font-bold text-xs uppercase tracking-wider text-emerald-800 border-b border-emerald-100 pb-1">Krama Alus</h4>
+                                <div class="space-y-3" id="match-krama-container">
+                                    <!-- Dynamic elements loaded in JS -->
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Match stats -->
+                        <div class="flex items-center justify-between border-t border-gray-150 pt-4 text-xs font-semibold">
+                            <span class="text-gray-500">Progres Njodohake: <strong id="match-progress-text" class="text-jawa-emerald">0 / 4</strong></span>
+                            <button onclick="resetMatchingActivity()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-xl transition-all">🔄 Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-kuis" class="tab-content transition-all duration-300 hidden">
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border border-jawa-gold/15 space-y-6">
+                    
+                    <!-- Header -->
+                    <div class="border-b border-gray-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-3xl">📝</span>
+                            <h2 class="font-serif text-2xl md:text-3xl font-bold text-jawa-emerald mt-1">Uji Kompetensi Basa Jawa</h2>
+                            <p class="text-sm text-gray-500">Evaluasi pemahaman materi Unggah-Ungguh (5 Soal multi-tipe)</p>
+                        </div>
+                        <div class="bg-jawa-emerald text-white px-4 py-2 rounded-xl text-xs font-mono font-bold flex items-center space-x-2 shadow" id="quiz-timer-box">
+                            <span>⏱️ Wektu:</span>
+                            <span id="quiz-timer-span" class="text-jawa-gold">05:00</span>
+                        </div>
+                    </div>
+
+                    <!-- QUIZ RUNNING VIEW -->
+                    <div id="quiz-running-container" class="space-y-6">
+                        <!-- Progress info -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-xs font-bold text-gray-500">
+                                <span id="quiz-step-text">Soal 1 saka 5</span>
+                                <span id="quiz-percent-text">20% Komplit</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden shadow-inner">
+                                <div id="quiz-progress-bar" class="bg-jawa-gold h-2.5 transition-all" style="width: 20%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Card Soal -->
+                        <div class="bg-gray-50 border border-gray-200 p-6 rounded-2xl relative">
+                            <span class="absolute top-3 right-4 bg-jawa-emerald/10 text-jawa-emerald text-[10px] font-bold uppercase px-2.5 py-0.5 rounded" id="quiz-type-badge">Pilihan Ganda</span>
+                            <h3 class="font-serif text-base md:text-lg font-bold text-jawa-dark leading-relaxed mt-2" id="quiz-question-text">
+                                Yen kowe ditakoni Ibu Guru ngenani bapakmu wis teka apa durung, wangsulan sing bener miturut unggah-ungguh yaiku...
+                            </h3>
+                        </div>
+
+                        <!-- Interactive Options Space (Changes according to question type) -->
+                        <div id="quiz-interactive-workspace" class="space-y-3">
+                            <!-- Injected dynamically based on type (PG, BS, or Drag and Drop Match) -->
+                        </div>
+
+                        <!-- Navigation Controls -->
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <button onclick="prevQuizQuestion()" id="quiz-prev-btn" class="bg-gray-200 text-gray-700 font-bold px-5 py-2.5 rounded-xl text-xs transition-all opacity-50 cursor-not-allowed" disabled>
+                                ⬅️ Sadurunge
+                            </button>
+                            <button onclick="nextQuizQuestion()" id="quiz-next-btn" class="bg-jawa-emerald hover:bg-jawa-dark text-white font-bold px-6 py-2.5 rounded-xl text-xs transition-all shadow-md">
+                                Sabanjure ➡️
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- QUIZ RESULT VIEW -->
+                    <div id="quiz-result-container" class="hidden text-center py-10 space-y-6">
+                        <div class="w-24 h-24 bg-jawa-emerald/10 text-jawa-gold mx-auto rounded-full flex items-center justify-center text-5xl border-4 border-jawa-gold shadow-lg">
+                            🏆
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="font-serif text-3xl font-bold text-jawa-emerald">Hasil Evaluasimu</h3>
+                            <p class="text-xs text-gray-400">Asil uji kompetensi kelas VII SMP materi Unggah-Ungguh Basa</p>
+                        </div>
+
+                        <div class="max-w-xs mx-auto bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-inner">
+                            <p class="text-xs font-bold text-gray-400 uppercase tracking-wide">Bijine Sampeyan (Nilai):</p>
+                            <p class="text-6xl font-black text-jawa-gold mt-2 font-serif" id="quiz-score-val">100</p>
+                            <p id="quiz-status-pill" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3.5 py-1 rounded-full inline-block mt-4">LULUS / TUNTAS</p>
+                        </div>
+
+                        <!-- Certificate Widget (Rendered dynamically if score is >= 60) -->
+                        <div id="quiz-cert-widget" class="max-w-xl mx-auto bg-white p-6 rounded-2xl border-4 border-double border-jawa-gold relative shadow-lg text-left hidden">
+                            <div class="absolute inset-1.5 border border-jawa-gold/30 pointer-events-none"></div>
+                            <div class="text-center space-y-4 relative z-10">
+                                <h4 class="font-serif text-xl font-bold text-jawa-emerald uppercase tracking-widest">Piagam Penghargaan</h4>
+                                <p class="text-[9px] text-gray-500 italic uppercase">Sertifikat Kelulusan Pasinaon Basa Jawa SMP Kelas VII</p>
+                                
+                                <div class="py-4 space-y-3">
+                                    <p class="text-[10px] text-gray-400">Piagam iki diwenehake marang siswa:</p>
+                                    <input type="text" id="quiz-student-name" placeholder="Serat Jeneng Sampeyan ing kene..." class="text-center font-serif text-lg font-bold border-b-2 border-dashed border-jawa-gold w-full max-w-sm focus:outline-none focus:border-jawa-emerald text-jawa-dark bg-transparent py-1" oninput="saveCertName()">
+                                    <p class="text-xs text-gray-500 mt-2">Amarga wis kasil ngrampungi uji kompetensi kanthi predikat:</p>
+                                    <p class="text-xs font-bold text-amber-800 uppercase" id="quiz-predikat-val">PRIGEL (SANGAT MEMUASKAN)</p>
+                                </div>
+
+                                <div class="flex items-center justify-between text-[10px] text-gray-400 border-t border-gray-100 pt-3">
+                                    <span id="quiz-cert-date">Tanggal: 21 Juli 2026</span>
+                                    <span>Tanda Tangan Guru: <strong>Wibawa Basa</strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <button onclick="toggleCertVisibility()" id="quiz-cert-btn" class="bg-jawa-gold hover:bg-amber-500 text-jawa-dark font-bold px-5 py-2.5 rounded-xl text-xs transition-all shadow-md">
+                                🎓 Tampilake Piagam
+                            </button>
+                            <button onclick="resetQuiz()" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold px-5 py-2.5 rounded-xl text-xs transition-all">
+                                🔄 Coba Baleni Kuis
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <nav class="lg:hidden bg-white border-t-2 border-jawa-gold shadow-lg fixed bottom-0 left-0 right-0 z-50 py-2 px-3 flex items-center justify-around text-center">
+        <button onclick="switchTab('beranda')" id="mobile-btn-beranda" class="flex flex-col items-center justify-center text-xs font-bold text-jawa-emerald">
+            <span class="text-xl">🏡</span>
+            <span class="text-[9px] font-bold mt-0.5">Beranda</span>
+        </button>
+        <button onclick="switchTab('tujuan')" id="mobile-btn-tujuan" class="flex flex-col items-center justify-center text-xs font-semibold text-gray-500 hover:text-jawa-emerald">
+            <span class="text-xl">🎯</span>
+            <span class="text-[9px] font-bold mt-0.5">Tujuan</span>
+        </button>
+        <button onclick="switchTab('materi')" id="mobile-btn-materi" class="flex flex-col items-center justify-center text-xs font-semibold text-gray-500 hover:text-jawa-emerald">
+            <span class="text-xl">📖</span>
+            <span class="text-[9px] font-bold mt-0.5">Materi</span>
+        </button>
+        <button onclick="switchTab('simulasi')" id="mobile-btn-simulasi" class="flex flex-col items-center justify-center text-xs font-semibold text-gray-500 hover:text-jawa-emerald">
+            <span class="text-xl">🎮</span>
+            <span class="text-[9px] font-bold mt-0.5">Simulasi</span>
+        </button>
+        <button onclick="switchTab('aktivitas')" id="mobile-btn-aktivitas" class="flex flex-col items-center justify-center text-xs font-semibold text-gray-500 hover:text-jawa-emerald">
+            <span class="text-xl">🧩</span>
+            <span class="text-[9px] font-bold mt-0.5">Aktivitas</span>
+        </button>
+        <button onclick="switchTab('kuis')" id="mobile-btn-kuis" class="flex flex-col items-center justify-center text-xs font-semibold text-gray-500 hover:text-jawa-emerald">
+            <span class="text-xl">📝</span>
+            <span class="text-[9px] font-bold mt-0.5">Kuis</span>
+        </button>
+    </nav>
+
+    <!-- Custom toast element -->
+    <div id="toast-notif" class="fixed top-20 right-4 bg-jawa-dark text-white text-xs border border-jawa-gold/30 px-4 py-3 rounded-xl shadow-2xl transition-all duration-300 transform translate-x-full opacity-0 pointer-events-none z-50 max-w-sm">
+        <div class="flex items-center space-x-2">
+            <span id="toast-icon">✨</span>
+            <p id="toast-text" class="font-medium">Sugeng rawuh ing pasinaon Basa Jawa!</p>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. STATE & AUDIO SYNTHESIZER ---
+        let currentTab = 'beranda';
+        let isAudioOn = true;
+        let audioCtx = null;
+
+        // Custom synthesizer to trigger bronze key sound mimicking Saron (Javanese gamelan instrument)
+        function playSaronTone(frequency) {
+            if (!isAudioOn) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                // Set triangular oscillator for rich warm harmonics
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
+                
+                // Exponential decay curve for bells/metallophones
+                gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.3);
+            } catch (err) {
+                console.warn("Audio Context block:", err);
+            }
+        }
+
+        function playIntroSound() {
+            // Melodic pentatonic scale sequence
+            const scales = [261.63, 293.66, 329.63, 392.00, 440.00];
+            scales.forEach((freq, idx) => {
+                setTimeout(() => playSaronTone(freq), idx * 150);
+            });
+            showToast("🎵 Swara Gamelan Saron diunike!", "🎶");
+        }
+
+        function toggleAudio() {
+            isAudioOn = !isAudioOn;
+            const btn = document.getElementById('audioBtn');
+            const icon = document.getElementById('audioIcon');
+            const txt = document.getElementById('audioText');
+
+            if (isAudioOn) {
+                txt.textContent = "Saron On";
+                icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>`;
+                playSaronTone(392.00);
+            } else {
+                txt.textContent = "Saron Off";
+                icon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>`;
+            }
+        }
+
+        // --- 2. TOAST ALERTS ---
+        function showToast(text, icon = "💡") {
+            const container = document.getElementById('toast-notif');
+            document.getElementById('toast-icon').innerHTML = icon;
+            document.getElementById('toast-text').innerHTML = text;
+
+            container.classList.remove('translate-x-full', 'opacity-0');
+            container.classList.add('translate-x-0', 'opacity-100');
+
+            setTimeout(() => {
+                container.classList.add('translate-x-full', 'opacity-0');
+                container.classList.remove('translate-x-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // --- 3. TAB CONTROLS ---
+        function switchTab(tabId) {
+            currentTab = tabId;
+
+            // Hide all panels
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+                tab.classList.remove('block');
+            });
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('block');
+
+            // Set desktop sidebar items inactive
+            document.querySelectorAll('#sidebar-nav button').forEach(btn => {
+                btn.className = "w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between font-semibold text-gray-700 hover:bg-jawa-sage/40 hover:text-jawa-emerald group";
+            });
+            // Mark active desktop sidebar item
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between font-semibold group bg-jawa-emerald text-white shadow-sm";
+            }
+
+            // Set mobile bottom bar items inactive
+            document.querySelectorAll('nav.lg\\:hidden button').forEach(btn => {
+                btn.className = "flex flex-col items-center justify-center text-xs font-semibold text-gray-500 hover:text-jawa-emerald";
+            });
+            // Mark active mobile item
+            const activeMobileBtn = document.getElementById(`mobile-btn-${tabId}`);
+            if (activeMobileBtn) {
+                activeMobileBtn.className = "flex flex-col items-center justify-center text-xs font-bold text-jawa-emerald";
+            }
+
+            playSaronTone(329.63);
+
+            // Handle timer initialization when switching to quiz
+            if (tabId === 'kuis') {
+                startQuizTimer();
+            } else {
+                stopQuizTimer();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- 4. SIMULATION SECTION ---
+        function selectSimAnswer(optionId, isCorrect, rawText) {
+            const chatLog = document.getElementById('sim-chat-log');
+            
+            // Add user response bubble
+            const userMsg = document.createElement('div');
+            userMsg.className = "flex items-start justify-end space-x-2.5";
+            userMsg.innerHTML = `
+                <div class="bg-jawa-emerald text-white p-3.5 rounded-2xl rounded-tr-none shadow-sm max-w-[80%] text-xs">
+                    <p class="font-bold text-jawa-gold">Sampeyan (Siswa)</p>
+                    <p class="mt-0.5">${rawText}</p>
+                </div>
+                <div class="text-2xl bg-white p-1.5 rounded-xl shadow-sm border">🧒</div>
+            `;
+            chatLog.appendChild(userMsg);
+            chatLog.scrollTop = chatLog.scrollHeight;
+
+            // Deactivate choices temporarily
+            document.getElementById('sim-options-container').innerHTML = `<p class="text-xs text-gray-400 italic py-2">Simbah nembe menggalih wangsulan...</p>`;
+
+            // Sound feedback
+            if (isCorrect) {
+                setTimeout(() => playSaronTone(440.00), 100);
+                setTimeout(() => playSaronTone(523.25), 250);
+            } else {
+                setTimeout(() => playSaronTone(196.00), 200);
+            }
+
+            // Grandfather replies after delay
+            setTimeout(() => {
+                const simbahMsg = document.createElement('div');
+                simbahMsg.className = "flex items-start space-x-2.5 animate-pulse-once";
+                
+                if (isCorrect) {
+                    simbahMsg.innerHTML = `
+                        <div class="text-2xl bg-white p-1.5 rounded-xl shadow-sm border">👴</div>
+                        <div class="bg-emerald-50 p-3.5 rounded-2xl rounded-tl-none border border-emerald-200 shadow-sm max-w-[80%] text-xs">
+                            <p class="font-bold text-emerald-800">Simbah Kakung</p>
+                            <p class="font-serif mt-0.5">"Pinter banget kowe Le! Basa Kramamu wis pener lan santun banget. Wis ngetrapake unggah-ungguh sing becik marang wong tuwa. Kene lungguh kene."</p>
+                        </div>
+                    `;
+                    chatLog.appendChild(simbahMsg);
+                    chatLog.scrollTop = chatLog.scrollHeight;
+                    
+                    showToast("🎉 Bener! Wangsulanmu wis nggunakake Krama Alus sing trep!", "👍");
+                    
+                    // Option to reset
+                    document.getElementById('sim-options-container').innerHTML = `
+                        <button onclick="resetSimulation()" class="w-full text-center p-3.5 bg-jawa-emerald hover:bg-jawa-dark text-white font-bold rounded-xl text-xs shadow transition-all">
+                            ✓ Rampung! Coba Baleni Skenario 🔄
+                        </button>
+                    `;
+                } else {
+                    let advice = "Nanging basane kurang alus, kowe isih nggunakake Ngoko Lugu sing kudune mung kanggo kanca sakumuran.";
+                    if (optionId === 'c') {
+                        advice = "Tembung 'dahar' iku mung dienggo ngurmati wong tuwa. Kanggo awake dhewe kudu nganggo tembung 'nedha' utawa 'mangan' biasa, Le.";
+                    }
+                    
+                    simbahMsg.innerHTML = `
+                        <div class="text-2xl bg-white p-1.5 rounded-xl shadow-sm border">👴</div>
+                        <div class="bg-amber-50 p-3.5 rounded-2xl rounded-tl-none border border-amber-200 shadow-sm max-w-[80%] text-xs">
+                            <p class="font-bold text-amber-800">Simbah Kakung</p>
+                            <p class="font-serif mt-0.5">"Matur nuwun wis mangsuli, Le. ${advice} Ayo jajal dipikir maneh basane."</p>
+                        </div>
+                    `;
+                    chatLog.appendChild(simbahMsg);
+                    chatLog.scrollTop = chatLog.scrollHeight;
+                    
+                    showToast("⚠️ Wangsulan kurang trep, diwaca maneh tuntunane!", "💡");
+
+                    // Restore choices
+                    setTimeout(() => restoreSimOptions(), 1500);
+                }
+            }, 1200);
+        }
+
+        function restoreSimOptions() {
+            document.getElementById('sim-options-container').innerHTML = `
+                <button onclick="selectSimAnswer('a', false, 'Aku mau numpak motor, lan aku wis mangan wareg, Mbah.')" class="w-full text-left p-3 rounded-xl border border-gray-150 hover:border-amber-400 hover:bg-amber-50/10 text-xs transition-all flex items-center justify-between group">
+                    <span>🚗 "Aku mau numpak motor, lan aku wis mangan wareg, Mbah."</span>
+                    <span class="bg-gray-100 text-gray-500 px-2 py-0.5 rounded text-[10px] font-bold group-hover:bg-amber-100">Ngoko Lugu</span>
+                </button>
+                <button onclick="selectSimAnswer('b', true, 'Kula wau nitih sepeda motor, lan kula sampun nedha, Mbah.')" class="w-full text-left p-3 rounded-xl border border-gray-150 hover:border-jawa-gold hover:bg-jawa-cream text-xs transition-all flex items-center justify-between group">
+                    <span>🌟 "Kula wau nitih sepeda motor, lan kula sampun nedha, Mbah."</span>
+                    <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded text-[10px] font-bold">Krama Alus</span>
+                </button>
+                <button onclick="selectSimAnswer('c', false, 'Kula wau nitih sepeda motor, lan kula sampun dahar, Mbah.')" class="w-full text-left p-3 rounded-xl border border-gray-150 hover:border-red-400 hover:bg-red-50/10 text-xs transition-all flex items-center justify-between group">
+                    <span>❌ "Kula wau nitih sepeda motor, lan kula sampun dahar, Mbah."</span>
+                    <span class="bg-red-100 text-red-800 px-2 py-0.5 rounded text-[10px] font-bold">Salah Tembung</span>
+                </button>
+            `;
+        }
+
+        function resetSimulation() {
+            const chatLog = document.getElementById('sim-chat-log');
+            chatLog.innerHTML = `
+                <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3 text-xs text-yellow-800 text-center shadow-sm">
+                    💬 <strong>Kahanan:</strong> Sampeyan nembe dugi ing griyane Simbah Kakung. Simbah banjur paring pitakonan marang sampeyan ngenani perjalanan lan mangan.
+                </div>
+                <div class="flex items-start space-x-2.5">
+                    <div class="text-2xl bg-white p-1.5 rounded-xl shadow-sm border">👴</div>
+                    <div class="bg-white p-3.5 rounded-2xl rounded-tl-none border border-gray-100 max-w-[80%] shadow-sm">
+                        <p class="text-[10px] font-bold text-jawa-emerald">Simbah Kakung</p>
+                        <p class="text-sm mt-0.5 font-serif">"Le, kowe mau numpak apa rono? Terus apa wis mangan?"</p>
+                    </div>
+                </div>
+            `;
+            restoreSimOptions();
+            playSaronTone(261.63);
+        }
+
+        // --- STREAMING_CHUNK: Mengaktifkan Kode Logika Aktivitas Njodohake ---
+        // --- 5. AKTIVITAS SISWA: MATCHING GAME (NJODOHAKE TEMBUNG) ---
+        const activityMatchData = [
+            { id: 'mangan', word: '🍽️ Mangan', correct: 'dahar' },
+            { id: 'turu', word: '🛌 Turu', correct: 'saré' },
+            { id: 'lunga', word: '🏃 Lunga', correct: 'tindak' },
+            { id: 'teka', word: '🏡 Teka', correct: 'rawuh' }
+        ];
+
+        const targetKramaData = [
+            { id: 'saré', word: 'Saré (Krama)' },
+            { id: 'dahar', word: 'Dahar (Krama)' },
+            { id: 'tindak', word: 'Tindak (Krama)' },
+            { id: 'rawuh', word: 'Rawuh (Krama)' }
+        ];
+
+        let selectedActivityNgoko = null;
+        let pairedActivityAnswers = {}; // targetId: sourceId
+
+        function renderMatchingActivity() {
+            const ngokoContainer = document.getElementById('match-ngoko-container');
+            const kramaContainer = document.getElementById('match-krama-container');
+
+            // Render Ngoko buttons
+            ngokoContainer.innerHTML = '';
+            activityMatchData.forEach(item => {
+                const isPaired = Object.values(pairedActivityAnswers).includes(item.id);
+                const isSelected = selectedActivityNgoko === item.id;
+                
+                const btn = document.createElement('button');
+                btn.className = `w-full p-3.5 rounded-xl border text-xs font-semibold text-center transition-all ${
+                    isPaired ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed opacity-55' : 
+                    isSelected ? 'bg-amber-100 border-jawa-gold text-amber-900 font-bold ring-2 ring-jawa-gold/20' :
+                    'bg-white border-gray-200 hover:border-jawa-gold text-gray-700'
+                }`;
+                btn.disabled = isPaired;
+                btn.onclick = () => selectActivityNgoko(item.id);
+                btn.innerHTML = `${item.word} ${isPaired ? '✓' : ''}`;
+                ngokoContainer.appendChild(btn);
+            });
+
+            // Render Krama boxes
+            kramaContainer.innerHTML = '';
+            targetKramaData.forEach(target => {
+                const partnerId = pairedActivityAnswers[target.id];
+                const isCompleted = !!partnerId;
+                
+                const containerBox = document.createElement('div');
+                containerBox.className = `p-3 rounded-xl border-2 transition-all flex items-center justify-between text-xs min-h-[48px] ${
+                    isCompleted ? 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold' :
+                    'bg-white border-dashed border-gray-300 hover:bg-gray-50 cursor-pointer'
+                }`;
+                
+                if (!isCompleted) {
+                    containerBox.onclick = () => selectActivityKrama(target.id);
+                    containerBox.innerHTML = `
+                        <span class="text-gray-400 font-semibold italic">... ➔ ${target.word}</span>
+                        <span class="bg-gray-100 text-gray-400 text-[10px] px-2 py-0.5 rounded font-bold uppercase">Kosong</span>
+                    `;
+                } else {
+                    const ngokoText = activityMatchData.find(x => x.id === partnerId).word.split(' ')[1];
+                    containerBox.innerHTML = `
+                        <span>🎉 <strong>${ngokoText}</strong> ➔ ${target.word.split(' ')[0]}</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded font-bold uppercase">Bener!</span>
+                    `;
+                }
+                kramaContainer.appendChild(containerBox);
+            });
+
+            // Update matched score display
+            const completedCount = Object.keys(pairedActivityAnswers).length;
+            document.getElementById('match-progress-text').textContent = `${completedCount} / 4`;
+            
+            if (completedCount === 4) {
+                showToast("🏆 Apik banget! Sampeyan wis njodohake kabeh tembung kanthi bener!", "🌟");
+                setTimeout(() => playIntroSound(), 300);
+            }
+        }
+
+        function selectActivityNgoko(id) {
+            selectedActivityNgoko = id;
+            playSaronTone(329.63);
+            renderMatchingActivity();
+        }
+
+        function selectActivityKrama(kramaId) {
+            if (!selectedActivityNgoko) {
+                showToast("⚠️ Pilih tembung Ngoko ing sisih kiwa dhisik!", "❌");
+                playSaronTone(196.00);
+                return;
+            }
+
+            const associatedData = activityMatchData.find(x => x.id === selectedActivityNgoko);
+            if (associatedData.correct === kramaId) {
+                // Correct pair
+                pairedActivityAnswers[kramaId] = selectedActivityNgoko;
+                selectedActivityNgoko = null;
+                setTimeout(() => playSaronTone(440.00), 100);
+                setTimeout(() => playSaronTone(523.25), 250);
+                showToast("✓ Jodoh tembung bener!", "🌟");
+            } else {
+                // Mistake
+                playSaronTone(196.00);
+                showToast("❌ Pasangan kurang trep! Coba golek liyane.", "⚠️");
+                selectedActivityNgoko = null;
+            }
+            renderMatchingActivity();
+        }
+
+        function resetMatchingActivity() {
+            pairedActivityAnswers = {};
+            selectedActivityNgoko = null;
+            renderMatchingActivity();
+            playSaronTone(261.63);
+            showToast("Aktivitas dipun-baleni!", "🔄");
+        }
+
+        // --- STREAMING_CHUNK: Mengaktifkan Sistem Kuis Interaktif ---
+        // --- 6. UJI KOMPETENSI (KUIS MULTI-TIPE) ---
+        let currentQuestionIndex = 0;
+        let quizTimerInterval = null;
+        let quizTimeRemaining = 300; // 5 mins in seconds
+        
+        // Exactly 5 multi-type questions as requested
+        const quizQuestions = [
+            {
+                id: 1,
+                type: 'pilihan_ganda',
+                badge: 'Pilihan Ganda',
+                text: "Yen kowe ditakoni Ibu Guru ngenani bapakmu wis teka apa durung, wangsulan sing paling bener miturut unggah-ungguh yaiku...",
+                options: [
+                    { id: 'a', text: "Bapak sampun teka." },
+                    { id: 'b', text: "Bapak sampun rawuh." },
+                    { id: 'c', text: "Kula sampun rawuh." },
+                    { id: 'd', text: "Bapak wis rawuh." }
+                ],
+                correct: 'b'
+            },
+            {
+                id: 2,
+                type: 'benar_salah',
+                badge: 'Benar / Salah',
+                text: "Basa Krama Alus digunakake kanggo awake dhewe nalika ngomong marang wong sing luwih tuwa.",
+                options: [
+                    { id: 'b', text: "BENER (Setuju)" },
+                    { id: 's', text: "SALAH (Ora Setuju)" }
+                ],
+                correct: 's'
+            },
+            {
+                id: 3,
+                type: 'drag_and_drop', // Interactive select-matching style for responsive drag alternative
+                badge: 'Njodohake Tembung (Match)',
+                text: "Cocokake tembung Ngoko Lugu ing ngisor iki karo Krama Alus-e sing trep!",
+                pairs: [
+                    { ngoko: 'Turu', krama: 'saré' },
+                    { ngoko: 'Lunga', krama: 'tindak' }
+                ],
+                options: [
+                    { id: 'a', text: "Turu = Saré , Lunga = Tindak", desc: "Saré & Tindak" },
+                    { id: 'b', text: "Turu = Tindak , Lunga = Saré", desc: "Tindak & Saré" }
+                ],
+                correct: 'a'
+            },
+            {
+                id: 4,
+                type: 'pilihan_ganda',
+                badge: 'Pilihan Ganda',
+                text: "Tembung Ngoko 'Numpak' yen diowahi dadi ragam Krama Alus yaiku...",
+                options: [
+                    { id: 'a', text: "Lunga" },
+                    { id: 'b', text: "Nitih" },
+                    { id: 'c', text: "Mangan" },
+                    { id: 'd', text: "Teka" }
+                ],
+                correct: 'b'
+            },
+            {
+                id: 5,
+                type: 'benar_salah',
+                badge: 'Benar / Salah',
+                text: "Basa Ngoko Lugu biasane digunakake kanggo pacelathon marang kanca sing wis akrab banget.",
+                options: [
+                    { id: 'b', text: "BENER (Setuju)" },
+                    { id: 's', text: "SALAH (Ora Setuju)" }
+                ],
+                correct: 'b'
+            }
+        ];
+
+        let studentAnswers = Array(5).fill(null);
+
+        function startQuizTimer() {
+            clearInterval(quizTimerInterval);
+            quizTimerInterval = setInterval(() => {
+                if (quizTimeRemaining <= 0) {
+                    clearInterval(quizTimerInterval);
+                    evaluateQuiz();
+                    return;
+                }
+                quizTimeRemaining--;
+                const min = Math.floor(quizTimeRemaining / 60);
+                const sec = quizTimeRemaining % 60;
+                document.getElementById('quiz-timer-span').textContent = `${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function stopQuizTimer() {
+            clearInterval(quizTimerInterval);
+        }
+
+        function renderQuiz() {
+            const question = quizQuestions[currentQuestionIndex];
+            
+            // Labels
+            document.getElementById('quiz-step-text').textContent = `Soal ${currentQuestionIndex + 1} saka 5`;
+            const percent = ((currentQuestionIndex + 1) / 5) * 100;
+            document.getElementById('quiz-percent-text').textContent = `${percent}% Komplit`;
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+            document.getElementById('quiz-type-badge').textContent = question.badge;
+            document.getElementById('quiz-question-text').textContent = question.text;
+
+            const workspace = document.getElementById('quiz-interactive-workspace');
+            workspace.innerHTML = '';
+
+            // Handle options based on Question Type
+            if (question.type === 'pilihan_ganda' || question.type === 'benar_salah' || question.type === 'drag_and_drop') {
+                question.options.forEach(opt => {
+                    const isSelected = studentAnswers[currentQuestionIndex] === opt.id;
+                    const card = document.createElement('button');
+                    card.className = `w-full p-4 rounded-xl border text-left transition-all flex items-center justify-between text-xs ${
+                        isSelected ? 'bg-jawa-sage/30 border-jawa-emerald font-bold text-jawa-dark ring-2 ring-jawa-emerald/10' :
+                        'bg-white border-gray-200 hover:border-jawa-gold text-gray-700'
+                    }`;
+                    card.onclick = () => selectQuizAnswer(opt.id);
+                    card.innerHTML = `
+                        <span>${opt.text}</span>
+                        <span class="w-5 h-5 rounded-full border flex items-center justify-center text-[10px] ${
+                            isSelected ? 'bg-jawa-emerald text-white font-bold' : 'bg-gray-100 text-gray-400'
+                        }">${isSelected ? '✓' : ''}</span>
+                    `;
+                    workspace.appendChild(card);
+                });
+            }
+
+            // Controls buttons
+            const prevBtn = document.getElementById('quiz-prev-btn');
+            const nextBtn = document.getElementById('quiz-next-btn');
+
+            if (currentQuestionIndex === 0) {
+                prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                prevBtn.disabled = true;
+            } else {
+                prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                prevBtn.disabled = false;
+            }
+
+            if (currentQuestionIndex === 4) {
+                nextBtn.innerHTML = "Kirim Wangsulan 🚀";
+            } else {
+                nextBtn.innerHTML = "Sabanjure ➡️";
+            }
+        }
+
+        function selectQuizAnswer(id) {
+            studentAnswers[currentQuestionIndex] = id;
+            playSaronTone(329.63);
+            renderQuiz();
+        }
+
+        function prevQuizQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                playSaronTone(293.66);
+                renderQuiz();
+            }
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuestionIndex < 4) {
+                currentQuestionIndex++;
+                playSaronTone(329.63);
+                renderQuiz();
+            } else {
+                // Submit quiz
+                evaluateQuiz();
+            }
+        }
+
+        // --- STREAMING_CHUNK: Mengaktifkan Evaluasi Nilai Kuis & Sertifikat ---
+        function evaluateQuiz() {
+            stopQuizTimer();
+
+            let correctCount = 0;
+            quizQuestions.forEach((q, idx) => {
+                if (studentAnswers[idx] === q.correct) {
+                    correctCount++;
+                }
+            });
+
+            const score = correctCount * 20; // 5 questions * 20 points = 100 max
+
+            // Hide playground, reveal result panel
+            document.getElementById('quiz-running-container').classList.add('hidden');
+            document.getElementById('quiz-result-container').classList.remove('hidden');
+
+            document.getElementById('quiz-score-val').textContent = score;
+
+            // Status Badge & Predicate evaluation
+            const pill = document.getElementById('quiz-status-pill');
+            const predikat = document.getElementById('quiz-predikat-val');
+            const certBtn = document.getElementById('quiz-cert-btn');
+
+            if (score >= 60) {
+                pill.textContent = "TUNTAS (LULUS)";
+                pill.className = "text-xs font-bold bg-emerald-100 text-emerald-800 px-3.5 py-1 rounded-full inline-block mt-4";
+                certBtn.classList.remove('hidden');
+                
+                if (score === 100) {
+                    predikat.textContent = "WASKITHA (Sempurna - Nilai 100)";
+                } else if (score >= 80) {
+                    predikat.textContent = "PRIGEL (Sangat Memuaskan)";
+                } else {
+                    predikat.textContent = "CUKUP (Memuaskan)";
+                }
+                
+                setTimeout(() => playIntroSound(), 300);
+            } else {
+                pill.textContent = "BELUM TUNTAS (Remidial)";
+                pill.className = "text-xs font-bold bg-red-100 text-red-800 px-3.5 py-1 rounded-full inline-block mt-4";
+                certBtn.classList.add('hidden'); // No certificate for failing scores
+                
+                setTimeout(() => playSaronTone(196.00), 200);
+            }
+
+            showToast(`Kuis rampung! Biji panjenengan yaiku: <strong>${score}</strong>`, "🏆");
+        }
+
+        function toggleCertVisibility() {
+            const cert = document.getElementById('quiz-cert-widget');
+            cert.classList.toggle('hidden');
+            if (!cert.classList.contains('hidden')) {
+                cert.scrollIntoView({ behavior: 'smooth' });
+                showToast("Serat nama panjenengan ing piagam!", "🎓");
+            }
+            playSaronTone(440.00);
+        }
+
+        function saveCertName() {
+            // Live-saving or validation state can be added here if needed
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            studentAnswers = Array(5).fill(null);
+            quizTimeRemaining = 300;
+
+            document.getElementById('quiz-running-container').classList.remove('hidden');
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            document.getElementById('quiz-cert-widget').classList.add('hidden');
+
+            renderQuiz();
+            startQuizTimer();
+            playSaronTone(261.63);
+            showToast("Kuis diwiwiti saka awal!");
+        }
+
+        // Window onload execution
+        window.onload = function() {
+            // Initialize elements
+            renderMatchingActivity();
+            renderQuiz();
+
+            // Set dynamic certificate date
+            const today = new Date();
+            const formatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('quiz-cert-date').textContent = `Tanggal: ${today.toLocaleDateString('id-ID', formatOptions)}`;
+        }
+    </script>
+</body>
+</html>
